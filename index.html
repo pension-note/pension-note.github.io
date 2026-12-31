@@ -1102,24 +1102,6 @@ body.present .pd-plain, body.present .pd-facts{}
 
 /* ===== v5 · 2027.01 개정 반영 ===== */
 .seg-8{grid-template-columns:repeat(4,1fr)}
-.rev-card{border-top:3px solid var(--emerald)}
-.rev-big{display:flex; align-items:center; gap:8px 10px; flex-wrap:wrap; border:1px solid var(--emerald-line); background:var(--emerald-soft); border-radius:12px; padding:11px 14px; margin:2px 0 10px}
-.rev-big .rb-label{font-size:11.5px; font-weight:750; color:var(--emerald-dk); letter-spacing:-.01em}
-.rev-big .rb-old{font-size:13px; color:#64748B; text-decoration:line-through; font-weight:650}
-.rev-big .rb-arrow{color:#94A3B8; font-weight:700}
-.rev-big .rb-new{font-size:20px; font-weight:850; color:var(--emerald-dk); letter-spacing:-.02em}
-.rev-big .rb-delta{font-size:11.8px; font-weight:780; color:var(--emerald-dk); background:#D1FAE5; border-radius:999px; padding:3px 9px; white-space:nowrap}
-.rev-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px}
-.rev-box{border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:var(--surface-2)}
-.rev-box p{margin:0}
-.rev-box .rv-k{font-size:11.3px; font-weight:720; color:var(--muted); letter-spacing:-.01em}
-.rev-box .rv-v{font-size:14px; font-weight:800; color:var(--ink); margin-top:3px; letter-spacing:-.02em; line-height:1.45}
-.rev-box .rv-v .old{color:#94A3B8; font-weight:600; text-decoration:line-through; font-size:12.3px}
-.rev-box .rv-v .arrow{color:#94A3B8; font-weight:600; font-size:12px; margin:0 3px}
-.rev-box .rv-s{font-size:11.4px; color:var(--ink-2); margin-top:4px; line-height:1.5}
-.rev-box.warn{border-color:var(--amber-line); background:var(--amber-soft)}
-.rev-box.warn .rv-k, .rev-box.warn .rv-v{color:var(--amber)}
-.rev-box.warn .rv-v .old{color:#B0895E}
 .rev-foot{font-size:11.1px; color:var(--muted); margin:8px 0 0; line-height:1.55}
 /* 헬스케어서비스(필수케어) 카드 */
 .care-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin:2px 0 10px}
@@ -1130,13 +1112,8 @@ body.present .pd-plain, body.present .pd-facts{}
 .care-meta span{font-size:11.4px; background:#EEF2F7; border-radius:8px; padding:5px 9px; color:var(--ink-2); line-height:1.45}
 .care-meta span b{color:var(--ink); margin-right:4px}
 body.present .care-card{display:none !important}
-body.present .rev-card{padding:20px 22px 18px}
 @media (max-width:720px){
-  .rev-grid, .care-grid{grid-template-columns:1fr}
-  .rev-big .rb-new{font-size:17px}
-  .rev-big{padding:10px 11px}
-  body.present .rev-card{padding:15px 13px}
-  .rev-grid{gap:8px}
+  .care-grid{grid-template-columns:1fr}
 }
 
 /* ===== v6 · 노후 부족액 계산기 ===== */
@@ -1705,47 +1682,6 @@ body.present .rev-card{padding:20px 22px 18px}
               <p class="pl-equiv" id="plainEquiv" hidden></p>
               <p class="pl-actual" id="plainActual" hidden></p>
             </div>
-          </article>
-
-          <!-- 2027.01 개정 전·후 비교 -->
-          <article class="card rev-card" id="revCard">
-            <div class="card-head">
-              <div>
-                <h2>2027년 1월 개정 — 전 · 후 비교</h2>
-                <p class="card-sub">개정 교육자료 반영 · 대표 예시 <b>40세 남 · 10년납 · 월 50만 원 · 65세 개시 · 공시이율 2.4%</b></p>
-              </div>
-              <span class="mini-badge em">2027.01 개정</span>
-            </div>
-            <div class="rev-big">
-              <span class="rb-label">연금연액 (연)</span>
-              <span class="rb-old">현행 5,847,566원</span>
-              <span class="rb-arrow">→</span>
-              <span class="rb-new">개정 8,446,776원</span>
-              <span class="rb-delta">+2,599,210원 · +44.5%</span>
-            </div>
-            <div class="rev-grid">
-              <div class="rev-box">
-                <p class="rv-k">① 기본지급률 상향 (100세연금형)</p>
-                <p class="rv-v">최대 <span class="old">5.25%</span><span class="arrow">→</span>5.69%</p>
-                <p class="rv-s">40세 남 개시나이별 — 55세 4.07% · 60세 4.46% · 65세 4.97% · 70세 5.69%</p>
-              </div>
-              <div class="rev-box">
-                <p class="rv-k">② 장기유지가산율 상향 (45년 미만)</p>
-                <p class="rv-v">20~25년 <span class="old">5%</span><span class="arrow">→</span>16% · 25~30년 <span class="old">15%</span><span class="arrow">→</span>23%</p>
-                <p class="rv-s">30~35년 20%→31% · 35~40년 30%→31% · 40~45년 35%→38% (연금 개시 전 보험기간 기준)</p>
-              </div>
-              <div class="rev-box warn">
-                <p class="rv-k">⚠ 45년 이상 초장기 — 가산율 하향 주의</p>
-                <p class="rv-v">45~55년 <span class="old">50%</span><span class="arrow">→</span>38% · 55년 이상 <span class="old">60%</span><span class="arrow">→</span>38%</p>
-                <p class="rv-s">20세 이하 조기 가입은 개시 전 보험기간이 45년 이상이 될 수 있어 개정 전보다 장기유지가산율이 낮아집니다. 설계 시 반드시 확인하세요.</p>
-              </div>
-              <div class="rev-box">
-                <p class="rv-k">③ 환급률 상향 · ④ 평균공시이율 변경</p>
-                <p class="rv-v">환급률 최대 <span class="old">57.7%</span><span class="arrow">→</span>58.2%</p>
-                <p class="rv-s">1·3·5·10·15·20년 시점 상향 · 평균공시이율 2.50% → 2.25% (예시 공시이율 2.4%와는 구분) · 헬스케어서비스(필수케어) 신규 부가</p>
-              </div>
-            </div>
-            <p class="rev-foot">※ 현행 수치는 2026년 12월 상품 기준입니다. 연단리 7%·5%는 최저연금기준금액 산정에 적용되는 비율이며, 장기유지가산율은 계약자적립액에 직접 가산되지 않고 금리연동연금액 지급률에 적용됩니다.</p>
           </article>
 
           <div class="verdict" id="verdict">
